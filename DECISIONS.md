@@ -35,14 +35,14 @@ server. Clients send actions (add tint X, submit), never results.
 *Why:* no drift between what the player sees and what they're paid for, and no duplicated code.
 
 ### D-006 — Remotes declared in default.project.json
-2026-12-13 · **Proposed**
+2026-12-13 · **Accepted** 2026-12-14
 Create `ReplicatedStorage.Remotes` (Folder of RemoteEvents) in the Rojo project rather than at
 runtime.
 *Why:* names are fixed in one visible place, exist before any script runs, and there are no
 `WaitForChild` races. *Needs:* an edit to the existing `default.project.json` (owner approval).
 
 ### D-007 — Colour model: two-constant Kubelka-Munk, N bands (start N = 3), ΔE2000 accuracy
-2026-12-13 · **Proposed** (awaiting owner approval)
+2026-12-13 · **Accepted** 2026-12-14 (owner: "like real-life tinting, a bunch of tints")
 See ARCHITECTURE.md §7.
 *Why:* cheap, behaves like physical tint-into-base mixing, works with any number of pigments,
 upgradable to spectral bands without changing the interface, and recomputable on the server.
@@ -66,6 +66,22 @@ validating remotes. Revisit if movement-based mechanics appear (e.g. spills you 
 Station interactions use ProximityPrompts; any custom keybinds use the Input Action System
 (InputContext/InputAction), not ContextActionService (which is being sunset).
 *Why:* current Roblox recommendation; one handler covers keyboard, gamepad and touch.
+
+### D-012 — Order targets are generated from the player's unlocked tints
+2026-12-14 · **Accepted** (owner requirement)
+OrderService builds a target by picking a random recipe using only the player's unlocked tints,
+mixing it with PaintMixer, and using the resulting colour as the target. It keeps the recipe
+server-side as proof that the target is achievable.
+*Why:* the owner wants requests to reflect unlocked tints; this guarantees a perfect match is
+possible and makes unlocks widen the order range. Unlock state is server-owned (D-004).
+
+### D-013 — Sheen is separate from colour
+2026-12-14 · **Proposed**
+Sheen is a separate property of a paint (linked to the base or paint type, as in real stores). It
+does not feed into the Kubelka-Munk colour maths. It affects rendering (material
+roughness/reflectance on swatches and painted surfaces) and, if approved, order matching.
+*Why:* keeps the colour model simple and testable; matches how real tinting works (sheen comes
+from the base product, colour from the tints).
 
 ### D-011 — Data persistence approach
 2026-12-13 · **Open**

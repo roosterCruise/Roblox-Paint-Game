@@ -21,9 +21,8 @@ Core loop:
 
 - Windows, Roblox Studio, Luau, Rojo 7.7.1 (via Rokit, `rokit.toml`), GitHub
   (`origin` = github.com/roosterCruise/Roblox-Paint-Game, branch `main`).
-- **Git is not on PATH.** It is bundled with GitHub Desktop at
-  `$env:LOCALAPPDATA\GitHubDesktop\app-<version>\resources\app\git\cmd\git.exe`.
-  Use that path (or Git for Windows once installed) for git commands.
+- Git for Windows is installed at `C:\apps\Misc\Git\cmd\git.exe` (on the user PATH). If `git`
+  isn't recognized, the shell has a stale PATH: call it by that full path.
 - Studio place: "Paint Store Simulator", placeId 89926826845197.
 - The owner has a limited API budget: avoid broad re-analysis, repeated file dumps, and
   unnecessary subagents. Read only what a task needs.

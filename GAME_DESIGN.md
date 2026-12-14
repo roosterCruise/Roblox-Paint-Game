@@ -32,6 +32,19 @@ not RGB averaging). **The paint-mixing mechanic is the top priority.**
 - Limited colour (tint) options.
 - Basic manual mixing tools.
 
+## Tinting system — Confirmed (2026-12-14)
+
+- Mixing works like real-life paint tinting: a base paint plus a set of individual **tints**
+  (colourants) that combine to make different colours.
+- **Individual tints are unlockable.** The player starts with a subset and unlocks more over time.
+- **Customer colour requests reflect the tints the player has unlocked**, so every request can be
+  made with what the player owns. More tints mean a wider range of possible orders.
+
+## Sheens — Planned (owner likes the idea; details TBD)
+
+Paint sheens / finishes (in real stores, e.g. flat/matte, eggshell, satin, semi-gloss, gloss).
+How they enter gameplay is undecided; see Open questions.
+
 ## Future features — Planned (details TBD)
 
 - Colour-matching bonuses.
@@ -54,8 +67,10 @@ These need owner decisions before the related work starts.
 
 1. **Tint units.** Are tints added in discrete units (e.g. "shots"/drops, as real tinting machines
    do) or a continuous amount? (Technical recommendation: discrete units. See DECISIONS.md D-008.)
-2. **Starting palette.** Which tints ship in the first version? (Suggested starting point, which
-   needs approval: white base + ~4–5 tints, e.g. black, red, yellow, blue, maybe green/oxide.)
+2. **Starting palette and unlock order.** Which tints does a new player start with, and which are
+   unlocked later? Real tinting systems use roughly 12–16 colourants (e.g. black, white, red oxide,
+   yellow oxide, organic yellow, organic red, magenta, phthalo blue, phthalo green, violet,
+   orange, raw umber). Which subset, and how they're unlocked (money? progression?), is undecided.
 3. **Base paint.** Is the base always white, or are there tinted bases (as in real stores)?
 4. **Accuracy → reward curve.** The thresholds and the payout shape (see ARCHITECTURE.md
    "Colour accuracy and rewards").
@@ -66,3 +81,6 @@ These need owner decisions before the related work starts.
 7. **Single-player vs shared shops.** Does each player have their own shop/plot on a shared server,
    or is it one shop per server?
 8. **Mistakes.** Can a player undo a tint addition, or must they start over or dispose of the paint?
+9. **Sheens in gameplay.** Does the customer request a sheen as well as a colour (e.g. "satin, this
+   blue")? Is the sheen chosen by picking a base product (as in real stores) or applied separately?
+   Are sheens unlockable? Does the wrong sheen fail the order or only reduce the payout?

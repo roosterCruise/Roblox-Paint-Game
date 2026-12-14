@@ -6,11 +6,11 @@
 - [x] Verify Studio MCP connection, Explorer hierarchy, Rojo sync, playtest runs
 - [x] Add .gitignore
 - [x] Write CLAUDE.md, GAME_DESIGN.md, ARCHITECTURE.md, TASKS.md, DECISIONS.md
-- [ ] Owner: make Git usable from the terminal (install Git for Windows, or add GitHub Desktop's git to PATH)
-- [ ] Owner approval: remove template `Hello.luau`, clean template properties from `default.project.json`
+- [x] Owner: install Git for Windows (C:\apps\Misc\Git; restart Claude Code to pick up PATH)
+- [x] Remove template `Hello.luau`, clean template Lighting/SoundService properties
 - [ ] First commit + push to `origin/main`
 - [ ] Owner: answer the open questions in GAME_DESIGN.md needed for the prototype (1, 2, 3, 4, 5, 6, 8)
-- [ ] Owner: approve the colour model (D-007)
+- [x] Owner: approve the colour model (D-007)
 - [ ] (Optional) Add StyLua + Selene via Rokit for formatting/linting
 
 ## Milestone 1 — Colour core (pure shared modules, no gameplay)
@@ -20,6 +20,7 @@
 - [ ] `Shared/Definitions/Pigments.luau`: white base + approved starter tints
 - [ ] `Shared/Color/PaintMixer.luau`: recipe → Color3 (KM, N = 3)
 - [ ] Unit tests for the above. Tune pigment values by eye in Studio (swatch preview).
+- [ ] Remove `src/shared/.gitkeep` once the first shared module exists
 
 ## Milestone 2 — First playable prototype
 
@@ -37,6 +38,8 @@
 ## Milestone 3+ — Later (each needs design approval first)
 
 - [ ] Data persistence (decide D-011)
+- [ ] Tint unlocks (server-owned unlock state; orders already respect it via D-012)
+- [ ] Sheens (design questions in GAME_DESIGN.md #9; D-013)
 - [ ] Customer patience · VIP orders · colour-matching bonuses
 - [ ] Shaking / mixing quality · test patch visuals · spills and cleanup
 - [ ] Store painting and upgrades · finishes · gallery
