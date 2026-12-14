@@ -39,6 +39,8 @@ not RGB averaging). **The paint-mixing mechanic is the top priority.**
 - **Individual tints are unlockable.** The player starts with a subset and unlocks more over time.
 - **Customer colour requests reflect the tints the player has unlocked**, so every request can be
   made with what the player owns. More tints mean a wider range of possible orders.
+- Tints are added in **whole units** (like a tinting machine's "shots").
+- **Starting tints:** Black, Red, Yellow, Blue (on a White base).
 
 ## Sheens — Planned (owner likes the idea; details TBD)
 
@@ -65,12 +67,12 @@ How they enter gameplay is undecided; see Open questions.
 
 These need owner decisions before the related work starts.
 
-1. **Tint units.** Are tints added in discrete units (e.g. "shots"/drops, as real tinting machines
-   do) or a continuous amount? (Technical recommendation: discrete units. See DECISIONS.md D-008.)
-2. **Starting palette and unlock order.** Which tints does a new player start with, and which are
-   unlocked later? Real tinting systems use roughly 12–16 colourants (e.g. black, white, red oxide,
-   yellow oxide, organic yellow, organic red, magenta, phthalo blue, phthalo green, violet,
-   orange, raw umber). Which subset, and how they're unlocked (money? progression?), is undecided.
+1. ~~Tint units~~ — **Answered 2026-12-14: whole units.**
+2. **Unlock order and method.** Starting tints are answered (Black, Red, Yellow, Blue). Which tints
+   unlock later, and how (money? progression?), is undecided. Real systems have roughly 12–16
+   colourants (e.g. magenta, violet, phthalo green, orange, red/yellow oxide, raw umber). Note: the
+   starter set can't make clean purples, because red + blue gives a muted slate/grey (as with real
+   pigments). A magenta or violet tint would be a natural early unlock.
 3. **Base paint.** Is the base always white, or are there tinted bases (as in real stores)?
 4. **Accuracy → reward curve.** The thresholds and the payout shape (see ARCHITECTURE.md
    "Colour accuracy and rewards").

@@ -90,9 +90,11 @@ Core loop:
 
 ## Testing changes
 
-1. Pure modules (colour maths, config validation): run quick checks in Studio via MCP
-   `execute_luau` by requiring the module from `ReplicatedStorage.Shared`, or write unit tests
-   (load the `rbx-unit-test` skill first).
+1. Pure modules: unit tests in `tests/Cases/<Module>_Test.luau` (synced to
+   `ServerStorage.UnitTest`). Start a playtest, then `execute_luau` on the **Server** DataModel:
+   `return require(game:GetService("ServerStorage").UnitTest.RunUnitTest)(filterOrNil, 5)`.
+   Write tests against the intended contract, not the current output. Note: adding new top-level
+   paths to `default.project.json` requires restarting `rojo serve`.
 2. Gameplay: start a playtest with MCP `start_stop_play`, read `get_console_output`, inspect
    with `search_game_tree` / `execute_luau` on the Server or Client DataModel, then stop the
    playtest.

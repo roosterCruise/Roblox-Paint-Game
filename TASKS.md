@@ -15,12 +15,13 @@
 
 ## Milestone 1 — Colour core (pure shared modules, no gameplay)
 
-- [ ] `Shared/Color/ColorSpace.luau`: sRGB ↔ linear ↔ XYZ ↔ Lab
-- [ ] `Shared/Color/ColorDifference.luau`: CIEDE2000 + accuracy score (check against published test pairs)
-- [ ] `Shared/Definitions/Pigments.luau`: white base + approved starter tints
-- [ ] `Shared/Color/PaintMixer.luau`: recipe → Color3 (KM, N = 3)
-- [ ] Unit tests for the above. Tune pigment values by eye in Studio (swatch preview).
-- [ ] Remove `src/shared/.gitkeep` once the first shared module exists
+- [x] `Shared/Color/ColorSpace.luau`: sRGB ↔ linear ↔ XYZ ↔ Lab
+- [x] `Shared/Color/ColorDifference.luau`: CIEDE2000 (verified against published test pairs); accuracy score deferred (D-015)
+- [x] `Shared/Definitions/Pigments.luau`: white base + starter tints Black/Red/Yellow/Blue
+- [x] `Shared/Color/PaintMixer.luau`: recipe → Color3 (KM, N = 3)
+- [x] Unit tests (`tests/`, 27 passing)
+- [x] Remove `src/shared/.gitkeep`
+- [ ] Owner: decide tint strength per unit (currently 1 unit ≈ deltaE 16–23 from white; probably too coarse)
 
 ## Milestone 2 — First playable prototype
 

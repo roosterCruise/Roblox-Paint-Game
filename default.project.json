@@ -15,6 +15,12 @@
       }
     },
 
+    "ServerStorage": {
+      "UnitTest": {
+        "$path": "tests"
+      }
+    },
+
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "Client": {

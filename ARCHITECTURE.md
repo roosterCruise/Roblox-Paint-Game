@@ -28,6 +28,7 @@
 | `src/server/<children>`       | children of `ServerScriptService.Server`        | Modules     |
 | `src/client/init.client.luau` | `StarterPlayer.StarterPlayerScripts.Client`     | LocalScript |
 | `src/client/<children>`       | children of `Client`                            | Modules     |
+| `tests/`                      | `ServerStorage.UnitTest` (runner + `Cases/`)    | Modules     |
 | (project.json, planned)       | `ReplicatedStorage.Remotes`                     | Remotes     |
 
 World geometry, visually built UI and lighting stay in the Studio place (not Rojo-managed) unless

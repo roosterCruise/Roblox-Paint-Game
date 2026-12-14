@@ -50,7 +50,7 @@ Mixbox was rejected because of its non-commercial licence; RGB averaging was rej
 unrealistic.
 
 ### D-008 — Tint amounts are integer units
-2026-12-13 · **Proposed** (also a design question in GAME_DESIGN.md)
+2026-12-13 · **Accepted** 2026-12-14 (owner chose whole units)
 Recipes are `{[pigmentId]: integerUnits}`.
 *Why:* easy to validate on the server, deterministic, mirrors real tinting "shots", and
 small to send over the network.
@@ -82,6 +82,20 @@ does not feed into the Kubelka-Munk colour maths. It affects rendering (material
 roughness/reflectance on swatches and painted surfaces) and, if approved, order matching.
 *Why:* keeps the colour model simple and testable; matches how real tinting works (sheen comes
 from the base product, colour from the tints).
+
+### D-014 — Unit tests live in `tests/`, synced to ServerStorage.UnitTest
+2026-12-14 · **Accepted**
+We use the built-in harness from the `rbx-unit-test` skill (no Wally dependency). `tests/RunUnitTest.luau`
+runs the cases in `tests/Cases/<Module>_Test.luau`. Tests run on the server during a playtest.
+*Why:* tests are version-controlled next to the code, ServerStorage never reaches clients, and
+there's no third-party dependency. Revisit (Jest-Lua) if the suite outgrows it.
+
+### D-015 — Accuracy scoring kept out of the colour core
+2026-12-14 · **Accepted**
+`ColorDifference` only returns CIEDE2000 deltaE. Mapping deltaE to accuracy % / payout belongs in
+economy config once GAME_DESIGN.md question 4 is answered.
+*Why:* that mapping is a design choice that hasn't been made yet; the colour maths shouldn't
+change when reward tuning does.
 
 ### D-011 — Data persistence approach
 2026-12-13 · **Open**
