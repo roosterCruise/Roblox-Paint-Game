@@ -69,6 +69,10 @@ much of that tint goes in. Helping the player judge amounts is an open problem; 
   | 15 | 25% | 0.30x |
   | 20+ (clearly different) | 0% | 0.20x |
 
+## Test patch — Clarified (2026-12-14)
+
+For now, the test patch is a **developer tool** for testing mixes before the game is polished.
+It isn't a player-facing mechanic yet.
 
 ## Sheens — Planned (owner likes the idea; details TBD)
 
@@ -107,7 +111,7 @@ These need owner decisions before the related work starts.
 5. **What "mixing" does in v1.** Is it just a step that must happen before submitting, or does it
    affect the result (e.g. under-mixing gives streaks/inaccuracy)? "Mixing quality" is listed as a
    future feature, so v1 likely treats it as a required step only.
-6. **Test patch in v1.** Is it a free preview of the true colour, or something with a cost/delay?
+6. ~~Test patch in v1~~ — **Answered 2026-12-14:** a developer testing tool for now.
 7. **Single-player vs shared shops.** Does each player have their own shop/plot on a shared server,
    or is it one shop per server?
 8. **Mistakes.** Partly answered 2026-12-14: undo is unlockable. Still open: what a player can do
