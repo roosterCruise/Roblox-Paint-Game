@@ -21,7 +21,7 @@
 - [x] `Shared/Color/PaintMixer.luau`: recipe → Color3 (KM, N = 3)
 - [x] Unit tests (`tests/`, 27 passing)
 - [x] Remove `src/shared/.gitkeep`
-- [ ] Owner: decide tint strength per unit (currently 1 unit ≈ deltaE 16–23 from white; probably too coarse)
+- [x] Fine tint units: strength ×0.01, cap 3000/tint (D-016)
 
 ## Milestone 2 — First playable prototype
 

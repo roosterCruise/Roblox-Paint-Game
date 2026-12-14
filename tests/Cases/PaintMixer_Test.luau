@@ -43,31 +43,32 @@ return function(t)
 		end
 	end)
 
-	-- One unit of any tint produces a visible change (deltaE > 1) from plain base.
-	t.test("a single unit of each tint is visible", function()
+	-- Fine control (owner requirement): one unit of any tint is a small change, at most a
+	-- noticeable nudge (0 < deltaE < 5), never a big jump.
+	t.test("a single unit of each tint is a small change", function()
 		local ColorDifference = require(Shared.Color.ColorDifference)
 		local plain = PaintMixer.mix(recipe())
 		for id in Pigments.Tints do
 			local dE = ColorDifference.betweenColor3(plain, PaintMixer.mix(recipe({ [id] = 1 })))
-			expect.truthy(dE > 1)
+			expect.truthy(dE > 0 and dE < 5)
 		end
 	end)
 
 	-- Physical paint behaviour: yellow + blue make green (not grey as with RGB averaging).
 	t.test("yellow + blue makes green", function()
-		local c = PaintMixer.mix(recipe({ Yellow = 5, Blue = 5 }))
+		local c = PaintMixer.mix(recipe({ Yellow = 500, Blue = 500 }))
 		expect.truthy(c.G > c.R and c.G > c.B)
 	end)
 
 	-- Red + yellow make orange: red channel highest, blue lowest.
 	t.test("red + yellow makes orange", function()
-		local c = PaintMixer.mix(recipe({ Red = 10, Yellow = 10 }))
+		local c = PaintMixer.mix(recipe({ Red = 1000, Yellow = 1000 }))
 		expect.truthy(c.R > c.G and c.G > c.B)
 	end)
 
 	-- With an overwhelming amount of tint the result approaches the tint's masstone.
 	t.test("huge tint amount approaches the masstone", function()
-		local c = PaintMixer.mix(recipe({ Red = 1000000 }))
+		local c = PaintMixer.mix(recipe({ Red = 1e9 }))
 		local m = Pigments.Tints.Red.masstone
 		expect.near(c.R, m.R, 0.01)
 		expect.near(c.G, m.G, 0.01)

@@ -40,7 +40,17 @@ not RGB averaging). **The paint-mixing mechanic is the top priority.**
 - **Customer colour requests reflect the tints the player has unlocked**, so every request can be
   made with what the player owns. More tints mean a wider range of possible orders.
 - Tints are added in **whole units** (like a tinting machine's "shots").
+- **Tinting is fine-tuned** so colours can be matched accurately: one unit is a small nudge, and
+  deep colours take many units.
 - **Starting tints:** Black, Red, Yellow, Blue (on a White base).
+- **First unlock:** a magenta or violet tint (which one is TBD).
+- **Undo** (removing tint you've added) is an **unlockable** ability, not available from the start.
+
+## Mixing controls — Starting idea (owner, 2026-12-14; expected to change)
+
+Each tint has a **bar/slider** (side or middle of the screen); sliding or clicking it sets how
+much of that tint goes in. Helping the player judge amounts is an open problem; see question 10.
+
 
 ## Sheens — Planned (owner likes the idea; details TBD)
 
@@ -82,7 +92,19 @@ These need owner decisions before the related work starts.
 6. **Test patch in v1.** Is it a free preview of the true colour, or something with a cost/delay?
 7. **Single-player vs shared shops.** Does each player have their own shop/plot on a shared server,
    or is it one shop per server?
-8. **Mistakes.** Can a player undo a tint addition, or must they start over or dispose of the paint?
+8. **Mistakes.** Partly answered 2026-12-14: undo is unlockable. Still open: what a player can do
+   before unlocking it (start over with a new can? does that cost anything?), and whether moving a
+   slider back down counts as an "undo".
 9. **Sheens in gameplay.** Does the customer request a sheen as well as a colour (e.g. "satin, this
    blue")? Is the sheen chosen by picking a base product (as in real stores) or applied separately?
    Are sheens unlockable? Does the wrong sheen fail the order or only reduce the payout?
+10. **Helping players judge tint amounts.** Candidate ideas (none approved):
+    a. Non-linear slider: fine 1-unit control at low amounts, big range near the top.
+    b. Each slider's track shows its own gradient (white → that tint's pure colour), so the player
+       sees what the tint does on its own without seeing the mixed result.
+    c. −/+ buttons beside each slider for single-unit nudges.
+    d. Live preview of the current mix next to the target (easiest, but may make matching trivial).
+    e. Unlockable "colour analyser" that gives hints after mixing: "a bit too dark", "needs more
+       yellow" (computed from the Lab difference).
+    f. Order difficulty ramps up: early customers want pale colours from 1–2 tints, later ones need
+       3+ tints and deeper shades.

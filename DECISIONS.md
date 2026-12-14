@@ -97,6 +97,15 @@ economy config once GAME_DESIGN.md question 4 is answered.
 *Why:* that mapping is a design choice that hasn't been made yet; the colour maths shouldn't
 change when reward tuning does.
 
+### D-016 — Fine tint units (strength ×0.01) with a 3000-unit cap per tint
+2026-12-14 · **Accepted** (owner wants fine-tuned mixing)
+Tint strengths were reduced 100×, so one unit is about deltaE 1–3 from plain base. Deep colours
+need hundreds to thousands of units. `GameConfig.Mixing.MaxUnitsPerTint = 3000` (enforced by
+the server).
+*Why:* perceived colour change is largest for the first bit of tint, so coarse units make precise
+matching impossible. Units stay whole numbers (D-008). Consequence: the UI must map slider
+position to units non-linearly, or a linear 0–3000 slider would be unusable at low amounts.
+
 ### D-011 — Data persistence approach
 2026-12-13 · **Open**
 Choose between plain DataStoreService (UpdateAsync + our own session locking) and ProfileStore
