@@ -92,8 +92,8 @@ there's no third-party dependency. Revisit (Jest-Lua) if the suite outgrows it.
 
 ### D-015 — Accuracy scoring kept out of the colour core
 2026-12-14 · **Accepted**
-`ColorDifference` only returns CIEDE2000 deltaE. Mapping deltaE to accuracy % / payout belongs in
-economy config once GAME_DESIGN.md question 4 is answered.
+`ColorDifference` only returns CIEDE2000 deltaE. Mapping deltaE to accuracy % / payout lives in
+`Shared/Scoring.luau` + `GameConfig` (D-017).
 *Why:* that mapping is a design choice that hasn't been made yet; the colour maths shouldn't
 change when reward tuning does.
 
@@ -105,6 +105,13 @@ the server).
 *Why:* perceived colour change is largest for the first bit of tint, so coarse units make precise
 matching impossible. Units stay whole numbers (D-008). Consequence: the UI must map slider
 position to units non-linearly, or a linear 0–3000 slider would be unusable at low amounts.
+
+### D-017 — Accuracy = 100 − 5·deltaE2000; multiplier table interpolated
+2026-12-14 · **Accepted** (endpoints by owner; middle rows by Claude, tunable)
+`Shared/Scoring.luau` applies `GameConfig.Scoring`. Exact recipes give deltaE 0, so 100% is
+reachable (orders come from reachable recipes, D-012).
+*Why:* a single tunable slope is easy to reason about; the table gives a steeper reward near
+perfect.
 
 ### D-011 — Data persistence approach
 2026-12-13 · **Open**

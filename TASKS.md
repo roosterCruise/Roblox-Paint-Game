@@ -22,11 +22,12 @@
 - [x] Unit tests (`tests/`, 27 passing)
 - [x] Remove `src/shared/.gitkeep`
 - [x] Fine tint units: strength ×0.01, cap 3000/tint (D-016)
+- [x] `Shared/Config/GameConfig.luau` + `Shared/Scoring.luau`: accuracy and multiplier (D-017), tested (37 passing)
 
 ## Milestone 2 — First playable prototype
 
 - [ ] `default.project.json`: `ReplicatedStorage.Remotes` (OrderAssigned, AddTint, MixPaint, SubmitPaint, OrderResult)
-- [ ] `Shared/Config/GameConfig.luau`: payout and accuracy thresholds (approved values)
+- [ ] Owner: base payout per order; pick from the tint-amount helper ideas (GAME_DESIGN.md Q10)
 - [ ] Server `OrderService`: one customer at a time per player; reachable target colour
 - [ ] Server `MixingService`: per-player recipe, validated AddTint/Mix/Submit, compute accuracy
 - [ ] Server `EconomyService`: in-session money (leaderstats), payout on submit

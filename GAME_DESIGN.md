@@ -51,6 +51,24 @@ not RGB averaging). **The paint-mixing mechanic is the top priority.**
 Each tint has a **bar/slider** (side or middle of the screen); sliding or clicking it sets how
 much of that tint goes in. Helping the player judge amounts is an open problem; see question 10.
 
+## Accuracy and payout — Confirmed (2026-12-14)
+
+- Accuracy (0–100%) sets a **payout multiplier from 0.2x (0%) to 1.5x (100%)**.
+- The owner set the endpoints; the in-between table was filled in by Claude and lives in
+  `src/shared/Config/GameConfig.luau`:
+
+  | Colour difference (ΔE) | Accuracy | Multiplier |
+  |---|---|---|
+  | 0 (exact) | 100% | 1.50x |
+  | 0.5 | 97.5% | 1.40x |
+  | 1 (barely visible) | 95% | 1.30x |
+  | 2 | 90% | 1.15x |
+  | 4 (noticeable) | 80% | 1.00x |
+  | 6 | 70% | 0.80x |
+  | 10 | 50% | 0.50x |
+  | 15 | 25% | 0.30x |
+  | 20+ (clearly different) | 0% | 0.20x |
+
 
 ## Sheens — Planned (owner likes the idea; details TBD)
 
@@ -84,8 +102,8 @@ These need owner decisions before the related work starts.
    starter set can't make clean purples, because red + blue gives a muted slate/grey (as with real
    pigments). A magenta or violet tint would be a natural early unlock.
 3. **Base paint.** Is the base always white, or are there tinted bases (as in real stores)?
-4. **Accuracy → reward curve.** The thresholds and the payout shape (see ARCHITECTURE.md
-   "Colour accuracy and rewards").
+4. ~~Accuracy → reward curve~~ — **Answered 2026-12-14** (see "Accuracy and payout"). Still open:
+   the base payout per order, before the multiplier.
 5. **What "mixing" does in v1.** Is it just a step that must happen before submitting, or does it
    affect the result (e.g. under-mixing gives streaks/inaccuracy)? "Mixing quality" is listed as a
    future feature, so v1 likely treats it as a required step only.

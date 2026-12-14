@@ -51,7 +51,8 @@ src/
       ColorSpace.luau           sRGB <-> linear <-> XYZ <-> CIELAB conversions
       PaintMixer.luau           recipe -> mixed colour (Kubelka-Munk model)
       ColorDifference.luau      CIEDE2000 deltaE + accuracy score
-    Types.luau                  shared type definitions (Recipe, Order, ...)
+    Scoring.luau                deltaE -> accuracy % -> payout multiplier (uses GameConfig)
+    Types.luau                  shared type definitions, once more than one module needs them
   server/                       -> ServerScriptService.Server
     init.server.luau            bootstrap: requires and starts services in order
     Services/
